@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Maximiliano Bastón | SINAPSIS</title>
+    <meta name="description" content="Fundador y Director de Tecnología en SINAPSIS. Sitios web, agentes de IA y automatizaciones para PyMEs en Mérida.">
+    <meta name="theme-color" content="#000000">
+
+    <meta property="og:title" content="Maximiliano Bastón | SINAPSIS">
+    <meta property="og:description" content="Sitios web, agentes de IA y automatizaciones para PyMEs.">
+    <meta property="og:type" content="profile">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Max · SINAPSIS">
+    <link rel="icon" type="image/png" href="../assets/sinapsis-icon.png">
+    <link rel="apple-touch-icon" href="../assets/sinapsis-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #4ADE80;
+            --green-light: #86EFAC;
+            --green-dark: #22C55E;
+            --cyan: #22D3EE;
+            --bg: #000000;
+            --surface: rgba(255, 255, 255, 0.025);
+            --glass: rgba(10, 10, 10, 0.92);
+            --glass-border: rgba(255, 255, 255, 0.07);
+            --glass-border-hover: rgba(74, 222, 128, 0.4);
+            --text: #FFFFFF;
+            --text-secondary: #A1A1AA;
+            --text-dim: #71717A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { height: 100%; background: var(--bg); }
+        body {
+            min-height: 100%;
+            font-family: 'Outfit', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ========== BACKGROUND ========== */
+        .environment { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .env-gradient {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(74, 222, 128, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 100% 50%, rgba(34, 211, 238, 0.07) 0%, transparent 50%);
+        }
+        .orb { position: absolute; border-radius: 50%; filter: blur(80px); }
+        .orb-1 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(74, 222, 128, 0.35) 0%, transparent 70%);
+            top: -220px; right: -160px;
+            animation: float-1 20s ease-in-out infinite;
+        }
+        .orb-2 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.2) 0%, transparent 70%);
+            bottom: 8%; left: -170px;
+            animation: float-2 25s ease-in-out infinite;
+        }
+        @keyframes float-1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-30px,30px) scale(1.1); } }
+        @keyframes float-2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,-20px); } }
+        .env-noise {
+            position: absolute; inset: 0; opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ========== SPLASH ========== */
+        .splash {
+            position: fixed; inset: 0; background: var(--bg);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .splash.hidden { opacity: 0; visibility: hidden; }
+        .splash-content { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+        .splash-logo {
+            position: relative; height: 46px;
+            opacity: 0; transform: scale(0.85);
+            animation: logo-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s forwards;
+        }
+        .splash-logo img { position: relative; height: 100%; width: auto; display: block; }
+        .splash-logo::before {
+            content: ''; position: absolute; inset: -30px;
+            background: radial-gradient(circle, rgba(74, 222, 128, 0.35) 0%, transparent 70%);
+            filter: blur(20px);
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+        @keyframes logo-in { to { opacity: 1; transform: scale(1); } }
+        @keyframes glow-pulse { 0%,100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.1); } }
+        .splash-progress {
+            width: 110px; height: 2px; background: rgba(255,255,255,0.1);
+            border-radius: 2px; overflow: hidden;
+        }
+        .splash-progress-bar {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--green), var(--cyan));
+            animation: progress 1.1s ease-out 0.2s forwards;
+        }
+        @keyframes progress { to { width: 100%; } }
+
+        /* ========== CARD ========== */
+        .card {
+            position: relative; z-index: 2;
+            max-width: 440px; margin: 0 auto;
+            opacity: 0; transform: translateY(24px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card.visible { opacity: 1; transform: translateY(0); }
+
+        /* ========== HERO ========== */
+        .hero { position: relative; width: 100%; }
+        .hero-photo { position: relative; width: 100%; aspect-ratio: 1 / 0.98; overflow: hidden; }
+        .hero-photo img {
+            width: 100%; height: 100%; object-fit: cover; object-position: center 12%;
+            transform: scale(1); transition: transform 10s ease-out;
+        }
+        .card.visible .hero-photo img { transform: scale(1.07); }
+        .hero-gradient {
+            position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 28%, transparent 45%, rgba(0,0,0,0.45) 72%, rgba(0,0,0,0.96) 95%, #000 100%);
+        }
+        .hero-badge {
+            position: absolute; top: calc(1rem + env(safe-area-inset-top)); right: 1rem; z-index: 10;
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.5rem 0.875rem;
+            background: rgba(0,0,0,0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.12); border-radius: 100px;
+            opacity: 0; transform: translateY(-10px); transition: all 0.6s ease 0.6s;
+        }
+        .card.visible .hero-badge { opacity: 1; transform: translateY(0); }
+        .badge-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); } 50% { box-shadow: 0 0 0 6px transparent; } }
+        .badge-text { font-size: 0.6875rem; font-weight: 600; }
+
+        .hero-accents { position: absolute; bottom: 92px; left: 1.5rem; z-index: 5; display: flex; flex-direction: column; gap: 6px; }
+        .accent { height: 2px; border-radius: 2px; transform-origin: left; transform: scaleX(0); }
+        .accent-1 { width: 45px; background: linear-gradient(90deg, var(--green), var(--cyan)); transition: transform 0.6s ease 0.5s; }
+        .accent-2 { width: 25px; background: var(--green); opacity: 0.5; transition: transform 0.6s ease 0.6s; }
+        .card.visible .accent { transform: scaleX(1); }
+        .hero-wave { position: absolute; bottom: -2px; left: 0; right: 0; height: 80px; z-index: 6; }
+        .hero-wave svg { display: block; width: 100%; height: 100%; }
+
+        /* ========== PROFILE ========== */
+        .profile { position: relative; padding: 0 1.5rem; z-index: 10; margin-top: -0.5rem; }
+        .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .card.visible .reveal { opacity: 1; transform: translateY(0); }
+        .profile-name {
+            font-size: 1.95rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08;
+            margin-bottom: 0.5rem; transition-delay: 0.15s;
+        }
+        .profile-title { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.1rem; transition-delay: 0.22s; }
+
+        .company {
+            display: inline-flex; align-items: center; gap: 0.7rem;
+            padding: 0.4rem 1.05rem 0.4rem 0.4rem;
+            background: rgba(74, 222, 128, 0.07);
+            border: 1px solid rgba(74, 222, 128, 0.22);
+            border-radius: 100px;
+            text-decoration: none; color: inherit;
+            transition-delay: 0.3s;
+        }
+        .company-icon {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: radial-gradient(circle at 50% 40%, rgba(74,222,128,0.14), rgba(0,0,0,0.6));
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .company-icon img { height: 24px; width: auto; display: block; }
+        .company-info { display: flex; flex-direction: column; line-height: 1.2; }
+        .company-name { font-family: 'Space Mono', monospace; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.14em; color: var(--green); }
+        .company-role { font-size: 0.72rem; color: var(--text-secondary); margin-top: 0.1rem; }
+
+        /* ========== PRIMARY CTA ========== */
+        .cta-wrap { padding: 1.4rem 1.25rem 0; }
+        .cta {
+            position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+            width: 100%; padding: 1.05rem 1rem;
+            border-radius: 16px; border: none;
+            background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+            color: #04140A; font-family: inherit; font-size: 1rem; font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 28px rgba(74, 222, 128, 0.28);
+            transition-delay: 0.38s;
+        }
+        .cta svg { width: 20px; height: 20px; }
+        .cta::after {
+            content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.45), transparent);
+            transform: skewX(-20deg);
+            animation: shine 3.8s ease-in-out 1.6s infinite;
+        }
+        @keyframes shine { 0% { left: -60%; } 30%,100% { left: 130%; } }
+        .cta:active { transform: scale(0.98); }
+        .cta-hint { text-align: center; font-size: 0.72rem; color: var(--text-dim); margin-top: 0.55rem; transition-delay: 0.42s; }
+
+        /* ========== ACTIONS ========== */
+        .actions { padding: 1.2rem 1.25rem 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+        .action {
+            position: relative; display: flex; align-items: center; gap: 0.875rem;
+            padding: 0.9rem 1rem;
+            background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border); border-radius: 16px;
+            text-decoration: none; color: var(--text);
+            overflow: hidden;
+            opacity: 0; transform: translateX(-18px);
+            transition: opacity 0.4s cubic-bezier(0.16,1,0.3,1), transform 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease, background 0.3s ease;
+        }
+        .card.visible .action { opacity: 1; transform: translateX(0); }
+        .card.visible .action:nth-child(1) { transition-delay: 0.48s; }
+        .card.visible .action:nth-child(2) { transition-delay: 0.54s; }
+        .card.visible .action:nth-child(3) { transition-delay: 0.60s; }
+        .card.visible .action:nth-child(4) { transition-delay: 0.66s; }
+        .card.visible .action:nth-child(5) { transition-delay: 0.72s; }
+        .action::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.035), transparent);
+            transition: left 0.5s ease;
+        }
+        @media (hover: hover) {
+            .action:hover { border-color: var(--glass-border-hover); background: rgba(255,255,255,0.045); }
+            .action:hover::before { left: 100%; }
+            .action:hover .action-label { color: var(--green-light); }
+            .action:hover .action-arrow { opacity: 1; transform: translateX(0); color: var(--green); }
+        }
+        .action:active { border-color: var(--glass-border-hover); transform: scale(0.985); }
+        .action-icon {
+            width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.22);
+            color: var(--green);
+        }
+        .action-icon svg { width: 20px; height: 20px; }
+        .action-content { flex: 1; min-width: 0; }
+        .action-label { font-size: 0.95rem; font-weight: 500; transition: color 0.3s ease; }
+        .action-sublabel { font-size: 0.76rem; color: var(--text-dim); margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .action-arrow { width: 24px; display: flex; justify-content: center; color: var(--text-dim); opacity: 0.6; transition: all 0.3s ease; }
+        .action-arrow svg { width: 16px; height: 16px; }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: 2rem 1.5rem 2.5rem;
+            padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+            display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
+            opacity: 0; transition: opacity 0.8s ease 0.85s;
+        }
+        .card.visible .footer { opacity: 1; }
+        .footer-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent); }
+        .footer-logo { height: 18px; opacity: 0.55; }
+        .footer-logo img { height: 100%; width: auto; display: block; }
+        .footer-location { display: flex; align-items: center; gap: 0.375rem; font-size: 0.6875rem; color: var(--text-dim); }
+        .footer-location svg { width: 12px; height: 12px; opacity: 0.7; }
+
+        /* ========== TOAST ========== */
+        .toast {
+            position: fixed; bottom: calc(1.5rem + env(safe-area-inset-bottom)); left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            display: flex; align-items: center; gap: 0.75rem;
+            padding: 0.9rem 1.3rem;
+            background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--green); border-radius: 16px;
+            opacity: 0; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 100; white-space: nowrap;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(74, 222, 128, 0.15);
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; }
+        .toast-icon svg { width: 14px; height: 14px; color: var(--bg); }
+        .toast-text { font-size: 0.9rem; font-weight: 500; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .card, .reveal, .action, .footer, .hero-badge { opacity: 1 !important; transform: none !important; }
+            .accent { transform: scaleX(1) !important; }
+            .splash { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="environment" aria-hidden="true">
+        <div class="env-gradient"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="env-noise"></div>
+    </div>
+
+    <div class="splash" id="splash" aria-hidden="true">
+        <div class="splash-content">
+            <div class="splash-logo"><img src="../assets/sinapsis-logo.png" alt=""></div>
+            <div class="splash-progress"><div class="splash-progress-bar"></div></div>
+        </div>
+    </div>
+
+    <main class="card" id="card">
+        <div class="hero">
+            <div class="hero-photo">
+                <img src="foto-max.jpg" alt="Maximiliano Bastón Álvarez">
+                <div class="hero-gradient"></div>
+                <div class="hero-badge">
+                    <div class="badge-dot"></div>
+                    <span class="badge-text">Disponible</span>
+                </div>
+                <div class="hero-accents">
+                    <div class="accent accent-1"></div>
+                    <div class="accent accent-2"></div>
+                </div>
+            </div>
+            <div class="hero-wave">
+                <svg viewBox="0 0 420 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0,80 L0,40 Q105,65 210,35 Q315,5 420,40 L420,80 Z" fill="#000"/>
+                </svg>
+            </div>
+        </div>
+
+        <section class="profile">
+            <h1 class="profile-name reveal">Maximiliano Bastón Álvarez</h1>
+            <p class="profile-title reveal">Consultor en Transformación Digital y Mejora de Procesos</p>
+
+            <a class="company reveal" href="https://sinapsisco.com" target="_blank" rel="noopener">
+                <span class="company-icon"><img src="../assets/sinapsis-icon.png" alt=""></span>
+                <span class="company-info">
+                    <span class="company-name">SINAPSIS</span>
+                    <span class="company-role">Fundador · Director de Tecnología</span>
+                </span>
+            </a>
+        </section>
+
+        <div class="cta-wrap">
+            <a class="cta reveal" id="saveContact" href="maximiliano-baston.vcf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                Guardar contacto
+            </a>
+            <p class="cta-hint reveal">Se agrega a tus contactos con foto y datos</p>
+        </div>
+
+        <nav class="actions">
+            <a href="https://wa.me/529991002072?text=Hola%20Max%2C%20te%20conoc%C3%AD%20en%20el%20networking." class="action" target="_blank" rel="noopener">
+                <div class="action-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </div>
+                <div class="action-content">
+                    <div class="action-label">WhatsApp</div>
+                    <div class="action-sublabel">+52 999 100 2072</div>
+                </div>
+                <div class="action-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </a>
+
+            <a href="mailto:maximiliano.baston@gmail.com" class="action">
+                <div class="action-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+                </div>
+                <div class="action-content">
+                    <div class="action-label">Email</div>
+                    <div class="action-sublabel">maximiliano.baston@gmail.com</div>
+                </div>
+                <div class="action-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </a>
+
+            <a href="tel:+529991002072" class="action">
+                <div class="action-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="action-content">
+                    <div class="action-label">Llamar</div>
+                    <div class="action-sublabel">+52 999 100 2072</div>
+                </div>
+                <div class="action-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </a>
+
+            <a href="https://sinapsisco.com" class="action" target="_blank" rel="noopener">
+                <div class="action-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <div class="action-content">
+                    <div class="action-label">Sitio web</div>
+                    <div class="action-sublabel">sinapsisco.com</div>
+                </div>
+                <div class="action-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </a>
+
+            <a href="https://linkedin.com/in/maximiliano-baston" class="action" target="_blank" rel="noopener">
+                <div class="action-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </div>
+                <div class="action-content">
+                    <div class="action-label">LinkedIn</div>
+                    <div class="action-sublabel">Maximiliano Bastón</div>
+                </div>
+                <div class="action-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </a>
+        </nav>
+
+        <footer class="footer">
+            <div class="footer-line"></div>
+            <div class="footer-logo"><img src="../assets/sinapsis-logo.png" alt="SINAPSIS"></div>
+            <div class="footer-location">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Mérida, Yucatán, México
+            </div>
+        </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <div class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span class="toast-text">Abriendo contacto…</span>
+    </div>
+
+    <script>
+        (function () {
+            var shown = false;
+            function reveal() {
+                if (shown) return; shown = true;
+                document.getElementById('splash').classList.add('hidden');
+                document.getElementById('card').classList.add('visible');
+            }
+            // Splash corto: máximo 1.4 s aunque la red sea lenta
+            setTimeout(reveal, 1400);
+            window.addEventListener('load', function () { setTimeout(reveal, 900); });
+
+            document.getElementById('saveContact').addEventListener('click', function () {
+                var t = document.getElementById('toast');
+                t.classList.add('show');
+                setTimeout(function () { t.classList.remove('show'); }, 2600);
+            });
+        })();
+    </script>
+</body>
+</html>
